@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOLO TEA - Menu Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --light-green: #e8f5e9;
+            --mint-green: #c8e6c9;
+            --light-yellow: #fff9c4;
+            --soft-yellow: #fffde7;
+            --dark-green: #2e7d32;
+            --text-color: #333;
+            --white: #ffffff;
+            --accent-orange: #ffb74d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--light-green) 0%, var(--soft-yellow) 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px 20px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            color: var(--dark-green);
+            text-shadow: 2px 2px var(--white);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        header .owner {
+            background: var(--mint-green);
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--dark-green);
+            margin-bottom: 10px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto 50px;
+            padding: 0 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .video-container {
+            width: 100%;
+            border-radius: 30px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 5px solid var(--white);
+        }
+
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
+
+        /* Decorative Side Wings */
+        .side-wing {
+            position: fixed;
+            top: 100px;
+            width: 180px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 1;
+            opacity: 0.9;
+        }
+
+        .wing-left { left: 40px; }
+        .wing-right { right: 40px; }
+
+        .side-wing img {
+            width: 100%;
+            border-radius: 20px;
+            border: 4px solid white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transform: rotate(-3deg);
+            transition: transform 0.3s;
+        }
+
+        .wing-right img { transform: rotate(3deg); }
+
+        .side-wing img:hover { transform: scale(1.05) rotate(0deg); }
+
+        @media (max-width: 1100px) {
+            .side-wing { display: none; }
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.6rem;
+            color: var(--dark-green);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .section-title::before, .section-title::after {
+            content: "";
+            height: 3px;
+            width: 40px;
+            background: var(--mint-green);
+            margin: 0 15px;
+        }
+
+        .category-header {
+            background: var(--mint-green);
+            color: var(--dark-green);
+            padding: 10px;
+            border-radius: 15px;
+            font-weight: 700;
+            margin: 20px 0 12px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        .menu-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 14px 20px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .item-name {
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .price-tag {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .price-val {
+            font-weight: 700;
+            color: var(--dark-green);
+            font-size: 1.1rem;
+        }
+
+        .badge {
+            background: var(--accent-orange);
+            color: white;
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: 6px;
+            font-weight: 700;
+        }
+
+        .topping-box {
+            background: var(--light-yellow);
+            padding: 20px;
+            border-radius: 25px;
+            border: 2px dashed var(--mint-green);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 35px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-top: 50px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin: 25px 0;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .btn-call { background: #4caf50; color: white; }
+        .btn-fb { background: #1877f2; color: white; }
+
+        .qr-img {
+            width: 180px;
+            border-radius: 20px;
+            border: 4px solid var(--mint-green);
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .shop-intro {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+            border-radius: 25px;
+            padding: 25px;
+            margin: 0 auto 30px;
+            border: 1px solid white;
+            color: var(--dark-green);
+            max-width: 550px;
+        }
+
+        .shop-intro p {
+            font-style: italic;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .shop-intro .signature {
+            display: block;
+            margin-top: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Left Wing -->
+<div class="side-wing wing-left">
+    <img src="654850351_2381945302270158_5929656151393404334_n.jpg" alt="Decor 1">
+    <img src="670971922_2399606933837328_7730944975551646699_n.jpg" alt="Decor 2">
+    <img src="656740356_2382739535524068_5356146528013796152_n.jpg" alt="Decor 3">
+</div>
+
+<!-- Right Wing -->
+<div class="side-wing wing-right">
+    <img src="672528488_2399607010503987_535204804270574672_n.jpg" alt="Decor 4">
+    <img src="656197011_2381945262270162_4034758265721715531_n.jpg" alt="Decor 5">
+    <img src="651711954_2375698452894843_6579641314390241383_n.jpg" alt="Decor 6">
+</div>
+
+<header>
+    <div class="owner">Chủ quán: Hồng Nhung</div>
+    <h1>YOLO TEA</h1>
+    <p style="color: var(--dark-green); font-weight: 600;">🍃 TƯƠI MÁT - ĐẬM VỊ - NGON CHUẨN YOLO 🍃</p>
+</header>
+
+<div class="container">
+    
+    <!-- Lời giới thiệu tâm huyết -->
+    <div class="shop-intro">
+        <p>"Tại YOLO TEA, mỗi ly trà không chỉ là một thức uống, mà là cả tâm huyết chúng tôi gửi gắm. Chúng tôi tỉ mỉ chọn lựa từng lá trà tươi, nguyên liệu sạch nhất để mang đến hương vị tự nhiên và sự an tâm tuyệt đối cho bạn. Cảm ơn bạn đã lựa chọn và đồng hành cùng Hồng Nhung trên hành trình trao gửi những khoảnh khắc ngọt ngào!"</p>
+        <span class="signature">— Chủ quán: Hồng Nhung —</span>
+    </div>
+
+    <!-- TRÀ SỮA & CÀ PHÊ -->
+    <div class="section">
+        <h2 class="section-title">TRÀ SỮA & CÀ PHÊ</h2>
+        
+        <div class="category-header">Trà Sữa Truyền Thống (M/L)</div>
+        <div class="menu-grid">
+            <div class="menu-card"><div class="item-name">Hồng Trà Sữa</div><div class="price-tag"><span class="price-val">25/35k</span></div></div>
+            <div class="menu-card"><div class="item-name">Trà Sữa Nhài</div><div class="price-tag"><span class="price-val">25/35k</span></div></div>
+            <div class="menu-card"><div class="item-name">Trà Sữa Ô Long</div><div class="price-tag"><span class="price-val">25/35k</span></div></div>
+        </div>
+
+        <div class="category-header">Cà Phê</div>
+        <div class="menu-grid">
+            <div class="menu-card"><div class="item-name">Cà Phê Nâu Đá / Đen Đá</div><div class="price-tag"><span class="price-val">20k</span></div></div>
+            <div class="menu-card"><div class="item-name">Cà Phê Bạc Xỉu</div><div class="price-tag"><span class="price-val">25k</span></div></div>
+            <div class="menu-card"><div class="item-name">Cà Phê Kem Muối</div><div class="price-tag"><span class="price-val">25k</span></div></div>
+            <div class="menu-card"><div class="item-name">Cà Phê Trứng</div><div class="price-tag"><span class="price-val">30k</span></div></div>
+        </div>
+
+        <div class="category-header">Trà Sữa Các Vị (25/35k)</div>
+        <div class="menu-grid">
+            <div class="menu-card"><div class="item-name">Dâu / Việt Quất / Bạc Hà</div></div>
+            <div class="menu-card"><div class="item-name">Hạt Dẻ / Caramel / Hokkaido</div></div>
+            <div class="menu-card"><div class="item-name">Socola / Matcha / Khoai Môn</div></div>
+        </div>
+
+        <div class="category-header">Trà Sữa Đặc Biệt & Sữa Tươi</div>
+        <div class="menu-grid">
+            <div class="menu-card"><div class="item-name">TS Trân Châu Đường Đen</div><div class="price-tag"><span class="price-val">25/35k</span></div></div>
+            <div class="menu-card"><div class="item-name">Milo Dầm Trân Châu <span class="badge">Hot</span></div><div class="price-tag"><span class="price-val">30/40k</span></div></div>
+            <div class="menu-card"><div class="item-name">Trà Xoài Machiato</div><div class="price-tag"><span class="price-val">30/40k</span></div></div>
+            <div class="menu-card"><div class="item-name">Matcha / Socola Kem Cheese</div><div class="price-tag"><span class="price-val">35/45k</span></div></div>
+            <div class="menu-card"><div class="item-name">Matcha Latte</div><div class="price-tag"><span class="price-val">30/40k</span></div></div>
+            <div class="menu-card"><div class="item-name">Trà Sữa Nướng / Gạo Rang</div><div class="price-tag"><span class="price-val">30/40k</span></div></div>
+            <div class="menu-card"><div class="item-name">TS Trân Châu Đường Đen Kem Trứng</div><div class="price-tag"><span class="price-val">35/45k</span></div></div>
+            <div class="menu-card"><div class="item-name">TS Dừa Nướng</div><div class="price-tag"><span class="price-val">35/45k</span></div></div>
+            <div class="menu-card"><div class="item-name">Sữa Tươi Kem Trứng</div><div class="price-tag"><span class="price-val">35/45k</span></div></div>
+            <div class="menu-card"><div class="item-name">Sữa Tươi Matcha Kem Trứng Dừa Nướng</div><div class="price-tag"><span class="price-val">35/45k</span></div></div>
+            <div class="menu-card"><div class="item-name">Sữa Tươi Trân Châu Đường Đen</div><div class="price-tag"><span class="price-val">25/35k</span></div></div>
+            <div class="menu-card"><div class="item-name">Sữa Tươi Matcha / Socola</div><div class="price-tag"><span class="price-val">30/40k</span></div></div>
+        </div>
+    </div>
+
+    <!-- GIẢI NHIỆT MÙA HÈ -->
+    <div class="section">
+        <h2 class="section-title">GIẢI NHIỆT MÙA HÈ</h2>
+        
+        <div class="category-header">Trà Chanh & Trà Hoa Quả</div>
+        <div class="menu-grid">
+            <div class="menu-card"><div class="item-name">Trà Chanh / Quất</div><div class="price-tag"><span class="price-val">15/20k</span></div></div>
+            <div class="menu-card"><div class="item-name">Trà Chanh / Quất Nha Đam</div><div class="price-tag"><span class="price-val">20/25k</span></div></div>
+            <div class="menu-card"><div class="item-name">Trà Đào Miếng / Cam Xả</div><div class="price-tag"><span class="price-val">20/30k</span></div></div>
+            <div class="menu-card"><div class="item-name">Trà Mận Đào / Vải Dưa Hấu</div><div class="price-tag"><span class="price-val">25/30k</span></div></div>
+            <div class="menu-card"><div class="item-name">Trà Bưởi Hồng Dâu Tây</div><div class="price-tag"><span class="price-val">25/30k</span></div></div>
+            <div class="menu-card"><div class="item-name">Trà Hoa Quả Đặc Biệt</div><div class="price-tag"><span class="price-val">25/30k</span></div></div>
+            <div class="menu-card"><div class="item-name">Trà Xoài Chanh Leo</div><div class="price-tag"><span class="price-val">25/30k</span></div></div>
+        </div>
+
+        <div class="category-header">Đá Xay (35/40k)</div>
+        <div class="menu-grid">
+            <div class="menu-card"><div class="item-name">Matcha / Socola / Việt Quất Đá Xay</div></div>
+            <div class="menu-card"><div class="item-name">Chanh Tuyết / Đậu Xanh Cốt Dừa</div></div>
+            <div class="menu-card"><div class="item-name">Socola Cookies Đá Xay</div></div>
+        </div>
+
+        <div class="category-header">Sữa Chua, Nước Ép & Sinh Tố</div>
+        <div class="menu-grid">
+            <div class="menu-card"><div class="item-name">Sữa Chua Đánh Đá / Lắc Dâu / Việt Quất / Xoài</div><div class="price-tag"><span class="price-val">20-35k</span></div></div>
+            <div class="menu-card"><div class="item-name">Nước Ép Chanh Tươi / Chanh Leo</div><div class="price-tag"><span class="price-val">15/30k</span></div></div>
+            <div class="menu-card"><div class="item-name">Nước Ép Cam / Dưa Hấu / Dứa / Cam Cà Rốt</div><div class="price-tag"><span class="price-val">30/40k</span></div></div>
+            <div class="menu-card"><div class="item-name">Sinh Tố Bơ / Xoài / Mãng Cầu / Dưa Hấu</div><div class="price-tag"><span class="price-val">30/45k</span></div></div>
+            <div class="menu-card"><div class="item-name">Sinh Tố Bơ Già Dừa Non <span class="badge">Vip</span></div><div class="price-tag"><span class="price-val">35/45k</span></div></div>
+        </div>
+    </div>
+
+    <!-- PIZZA, MỲ CAY & ĐỒ ĂN VẶT -->
+    <div class="section">
+        <h2 class="section-title">PIZZA, MỲ CAY & ĂN VẶT</h2>
+        
+        <div class="category-header">Pizza (75-140k)</div>
+        <div class="menu-grid">
+            <div class="menu-card"><div class="item-name">Pizza Bò Ngô / Xúc Xích / Thập Cẩm</div></div>
+            <div class="menu-card"><div class="item-name">Pizza Chicago <span class="badge">Đặc biệt</span></div></div>
+        </div>
+
+        <div class="category-header">Mỳ Cay 7 Cấp Độ (40-50k)</div>
+        <div class="menu-grid">
+            <div class="menu-card"><div class="item-name">Mỳ Xúc Xích / Bò Xúc Xích</div></div>
+            <div class="menu-card"><div class="item-name">Mỳ Hải Sản / Cay Sụn / Thập Cẩm</div></div>
+        </div>
+
+        <div class="category-header">Đồ Khô & Chè Ăn VẶT</div>
+        <div class="menu-grid">
+            <div class="menu-card"><div class="item-name">Hướng Dương / Khô Gà / Bò Khô</div><div class="price-tag"><span class="price-val">10/15k</span></div></div>
+            <div class="menu-card"><div class="item-name">Khô Heo Cháy Tỏi</div><div class="price-tag"><span class="price-val">20k</span></div></div>
+            <div class="menu-card"><div class="item-name">Nem Chua Rán / Khoai Tây Chiên</div><div class="price-tag"><span class="price-val">30/25k</span></div></div>
+            <div class="menu-card"><div class="item-name">Chè Dưỡng Nhan / Chè Bưởi</div><div class="price-tag"><span class="price-val">25/20k</span></div></div>
+        </div>
+    </div>
+
+    <!-- TOPPING -->
+    <div class="topping-box">
+        <div style="font-weight: 700; color: var(--dark-green); margin-bottom: 10px; font-size: 1.1rem;">TOPPING ĐỒNG GIÁ 5K</div>
+        <div style="font-weight: 500; color: #555;">Trân châu đen • Trân châu 3Q • Nha đam • Pudding trứng • Thạch sương sáo</div>
+    </div>
+
+    <!-- CONTACT & QR -->
+    <div class="contact-card">
+        <h3 style="color: var(--dark-green); font-size: 1.3rem;">LIÊN HỆ ĐẶT HÀNG</h3>
+        <p style="margin: 15px 0; font-weight: 600; font-size: 1.1rem;">
+            <a href="https://maps.app.goo.gl/4V1K1ZAapSGFHbXb6" target="_blank" style="text-decoration: none; color: inherit;">
+                📍 Tu Lễ - Ứng Hòa - Hà Nội
+            </a>
+        </p>
+        <p style="margin-bottom: 20px; font-weight: 700; color: #4caf50; font-size: 1.2rem;">📞 0337 963 322</p>
+        <div class="btn-group">
+            <a href="tel:0337963322" class="btn btn-call">Gọi Ngay</a>
+            <a href="https://www.facebook.com/hongg.nhung.16" target="_blank" class="btn btn-fb">Facebook</a>
+            <a href="https://maps.app.goo.gl/4V1K1ZAapSGFHbXb6" target="_blank" class="btn" style="background: #db4437; color: white;">Xem Bản Đồ</a>
+        </div>
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+            <p style="font-weight: 700; color: var(--dark-green); margin-bottom: 10px;">QUÉT MÃ THANH TOÁN</p>
+            <p style="font-size: 0.85rem; color: #888; margin-bottom: 15px;">Chủ tài khoản: PHAM THI HONG NHUNG</p>
+            <img src="482354173_2064372180694140_6336621923451880557_n.jpg" class="qr-img">
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    &copy; 2026 YOLO TEA - Fresh & Young<br>
+    Sự hài lòng của quý khách là niềm hạnh phúc của chúng tôi!
+</footer>
+
+</body>
+</html>
